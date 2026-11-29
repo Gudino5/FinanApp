@@ -5,6 +5,7 @@ type Props = {
   valor: string;
   onChange: (valor: string) => void;
   etiqueta?: string;
+  error?: boolean;
 };
 
 // Deja solo dígitos y un punto decimal, con máximo 2 decimales
@@ -15,7 +16,12 @@ function limpiar(texto: string): string {
   return `${entero}.${resto.join('').slice(0, 2)}`;
 }
 
-export default function CampoMonto({ valor, onChange, etiqueta = 'Monto' }: Props) {
+export default function CampoMonto({
+  valor,
+  onChange,
+  etiqueta = 'Monto',
+  error = false,
+}: Props) {
   return (
     <TextInput
       mode="outlined"
@@ -24,6 +30,7 @@ export default function CampoMonto({ valor, onChange, etiqueta = 'Monto' }: Prop
       onChangeText={(t) => onChange(limpiar(t))}
       keyboardType="decimal-pad"
       left={<TextInput.Affix text="$" />}
+      error={error}
     />
   );
 }
