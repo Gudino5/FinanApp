@@ -43,3 +43,27 @@ export function validarMovimiento(f: Formulario): ErroresFormulario {
 
   return errores;
 }
+export type ErroresPresupuesto = {
+  categoria?: string;
+  limite?: string;
+};
+
+export function validarPresupuesto(f: {
+  categoria: string | null;
+  limite: string;
+}): ErroresPresupuesto {
+  const errores: ErroresPresupuesto = {};
+
+  if (f.categoria === null) {
+    errores.categoria = 'Selecciona una categoría.';
+  }
+
+  const limite = f.limite.trim();
+  if (limite === '') {
+    errores.limite = 'Escribe el límite.';
+  } else if (!Number.isFinite(Number(limite)) || Number(limite) <= 0) {
+    errores.limite = 'El límite debe ser un número mayor a 0.';
+  }
+
+  return errores;
+}
