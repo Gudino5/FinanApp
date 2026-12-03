@@ -1,15 +1,12 @@
-import { PaperProvider } from 'react-native-paper';
-import { theme } from './Theme';
-import RegistrarScreen from './views/RegistrarScreen';
-import TapNavigator from './navigation/TabNavigator';
+import { ClerkProvider } from '@clerk/expo'
+import { tokenCache } from '@clerk/expo/token-cache'
+
+const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY!
 
 export default function App() {
   return (
-    <PaperProvider theme={theme}>
-      {/* //<RegistrarScreen /> */}
-      <TapNavigator />
-    </PaperProvider>
-  );
+    <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
+      {/* tu navegación actual */}
+    </ClerkProvider>
+  )
 }
-
-
