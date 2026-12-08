@@ -1,17 +1,24 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { useAuthViewModel } from '../viewmodels/useAuthViewModel';
 import { Avatar, Text, useTheme } from 'react-native-paper';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppTheme } from '../Theme';
 
 type Props = {
   titulo?: string;
-  iniciales?: string;
 };
 
-export default function Header({ titulo = 'Finanzas', iniciales = 'U' }: Props) {
+export default function Header({ titulo = 'Finanzas' }: Props) {
   const theme = useTheme<AppTheme>();
+  const { iniciales, cerrarSesion } = useAuthViewModel();
 
+  const confirmarSalida = () =>
+    Alert.alert('Cerrar sesión', '¿Quieres salir de tu cuenta?', [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Cerrar sesión', style: 'destructive', onPress: cerrarSesion },
+    ]);
+    
   return (
     <View
       style={[
@@ -34,12 +41,14 @@ export default function Header({ titulo = 'Finanzas', iniciales = 'U' }: Props) 
         </Text>
       </View>
 
-     <Avatar.Text
-  size={36}
-  label={iniciales}
-  style={{ backgroundColor: theme.colors.primary }}
-  color={theme.colors.onPrimary}
-/>
+          <Pressable onPress={confirmarSalida} accessibilityLabel="Cerrar sesión">
+        <Avatar.Text
+          size={36}
+          label={iniciales}
+          style={{ backgroundColor: theme.colors.primary }}
+          color={theme.colors.onPrimary}
+        />
+      </Pressable>
     </View>
   );
 }
