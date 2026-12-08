@@ -1,7 +1,7 @@
 import { ActivityIndicator, View } from 'react-native';
 import { useAuthViewModel } from '../viewmodels/useAuthViewModel';
-import LoginScreen from './LoginScreen'; // ajusta al nombre real
-import Navegacion from '../navigation/TabNavigator';   // ajusta al nombre real
+import LoginScreen from './LoginScreen';
+import Navegacion from '../navigation/TabNavigator';
 
 export default function Raiz() {
   const { isLoaded, isSignedIn } = useAuthViewModel();
