@@ -1,5 +1,6 @@
 {
   "extends": "expo/tsconfig.base",
+  "exclude": ["api", "node_modules"],
   "compilerOptions": {
     "strict": true
   }
