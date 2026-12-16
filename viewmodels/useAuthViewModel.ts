@@ -15,32 +15,31 @@ export function obtenerIniciales(
 
 export function useAuthViewModel() {
   const { isLoaded, isSignedIn, signOut } = useAuth();
+  const { user } = useUser();
   const { startHostedAuth } = useHostedAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-   const iniciar = async (mode: 'sign-in' | 'sign-up') => {
+  const iniciar = async (mode: 'sign-in' | 'sign-up') => {
     setLoading(true);
     setError(null);
     try {
       const r = await startHostedAuth({ mode });
-      console.log('[auth] resultado', r.createdSessionId, r.authSessionResult?.type);
       if (!r.createdSessionId) {
         setError('Cancelaste el inicio de sesión.');
       }
     } catch (e) {
-      console.log('[auth] error', e);
       setError('No se pudo completar la autenticación. Intenta de nuevo.');
     } finally {
       setLoading(false);
     }
   };
-  const { user } = useUser();
-const iniciales = obtenerIniciales(
-  user?.firstName,
-  user?.lastName,
-  user?.primaryEmailAddress?.emailAddress
-);
+
+  const iniciales = obtenerIniciales(
+    user?.firstName,
+    user?.lastName,
+    user?.primaryEmailAddress?.emailAddress
+  );
 
   return {
     isLoaded,

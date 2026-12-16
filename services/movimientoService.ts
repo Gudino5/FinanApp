@@ -1,30 +1,25 @@
 import { Movimiento, NuevoMovimiento } from '../models/Movimiento';
-import { generarId } from '../utils/id';
-import { guardarJSON, leerJSON } from './almacenamiento';
+import { api, ErrorApi } from './api';
 
-const CLAVE = 'finanapp:movimientos';
-
-// Devuelve los movimientos guardados, o una lista vacía si no hay ninguno
+// Devuelve los movimientos guardados en Atlas, o una lista vacía si no hay ninguno
 export async function obtenerMovimientos(): Promise<Movimiento[]> {
-  const datos = await leerJSON<Movimiento[]>(CLAVE);
+  const datos = await api<Movimiento[]>('/movimientos');
   return Array.isArray(datos) ? datos : [];
 }
 
-// Le asigna un id, lo guarda y devuelve el movimiento ya completo
+// Lo envía a la API (Mongo le asigna el id) y devuelve el movimiento ya completo
 export async function agregarMovimiento(
   nuevo: NuevoMovimiento,
 ): Promise<Movimiento> {
-  const movimientos = await obtenerMovimientos();
-  const movimiento: Movimiento = { ...nuevo, id: generarId() };
-  await guardarJSON(CLAVE, [...movimientos, movimiento]);
-  return movimiento;
+  return api<Movimiento>('/movimientos', { method: 'POST', body: nuevo });
 }
 
 // Quita el movimiento con ese id (si no existe, no pasa nada)
 export async function eliminarMovimiento(id: string): Promise<void> {
-  const movimientos = await obtenerMovimientos();
-  await guardarJSON(
-    CLAVE,
-    movimientos.filter((m) => m.id !== id),
-  );
+  try {
+    await api(`/movimientos/${id}`, { method: 'DELETE' });
+  } catch (e) {
+    if (e instanceof ErrorApi && e.estado === 404) return;
+    throw e;
+  }
 }
