@@ -1,25 +1,26 @@
 {
   "expo": {
+    "scheme": "com.emer33.finanapp",
     "name": "paper-prueba",
     "slug": "paper-prueba",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-  "supportsTablet": true,
-  "bundleIdentifier": "com.emer33.finanapp"
-},
-"android": {
-  "package": "com.emer33.finanapp",
-  "adaptiveIcon": {
-    "backgroundColor": "#E6F4FE",
-    "foregroundImage": "./assets/android-icon-foreground.png",
-    "backgroundImage": "./assets/android-icon-background.png",
-    "monochromeImage": "./assets/android-icon-monochrome.png"
-  },
-  "predictiveBackGestureEnabled": false
-},
+      "supportsTablet": true,
+      "bundleIdentifier": "com.emer33.finanapp"
+    },
+    "android": {
+      "package": "com.emer33.finanapp",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
     "web": {
       "favicon": "./assets/favicon.png"
     },
@@ -29,7 +30,12 @@
       "expo-web-browser",
       "expo-status-bar",
       "expo-font"
-    ]
-    
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d6f01228-7874-4df1-abb6-a2abebba8fb3"
+      }
+    },
+    "owner": "egudin"
   }
 }

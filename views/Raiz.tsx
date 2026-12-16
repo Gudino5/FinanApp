@@ -13,5 +13,6 @@ export default function Raiz() {
       </View>
     );
   }
+  //return <Navegacion />;
   return isSignedIn ? <Navegacion /> : <LoginScreen />;
 }

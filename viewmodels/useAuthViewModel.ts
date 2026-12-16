@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAuth, useUser } from '@clerk/expo';
 import { useHostedAuth } from '@clerk/expo/hosted-auth';
-import * as Linking from 'expo-linking';
+
 export function obtenerIniciales(
   nombre?: string | null,
   apellido?: string | null,
@@ -19,23 +19,22 @@ export function useAuthViewModel() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
- const iniciar = async (mode: 'sign-in' | 'sign-up') => {
-  setLoading(true);
-  setError(null);
-  console.log('[auth] inicio', mode);
-  try {
-    const redirectUrl = Linking.createURL('hosted-callback');
-    console.log('[auth] redirectUrl', redirectUrl);
-    const r = await startHostedAuth({ mode, redirectUrl });
-    console.log('[auth] resultado', r.createdSessionId, r.authSessionResult?.type);
-  } catch (e) {
-    console.log('[auth] error', e);
-    setError('No se pudo completar la autenticación. Intenta de nuevo.');
-  } finally {
-    setLoading(false);
-  }
-};
-
+   const iniciar = async (mode: 'sign-in' | 'sign-up') => {
+    setLoading(true);
+    setError(null);
+    try {
+      const r = await startHostedAuth({ mode });
+      console.log('[auth] resultado', r.createdSessionId, r.authSessionResult?.type);
+      if (!r.createdSessionId) {
+        setError('Cancelaste el inicio de sesión.');
+      }
+    } catch (e) {
+      console.log('[auth] error', e);
+      setError('No se pudo completar la autenticación. Intenta de nuevo.');
+    } finally {
+      setLoading(false);
+    }
+  };
   const { user } = useUser();
 const iniciales = obtenerIniciales(
   user?.firstName,
