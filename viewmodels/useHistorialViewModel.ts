@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Movimiento } from '../models/Movimiento';
 import { Categoria, CATEGORIAS } from '../models/Categoria';
 import { obtenerMovimientos } from '../services/movimientoService';
+import { useFocusEffect } from '@react-navigation/native';
 
 export type FiltroCategoria = Categoria | 'Todas';
 
@@ -22,9 +23,11 @@ export function useHistorialViewModel() {
     }
   }, []);
 
-  useEffect(() => {
-    recargar();
-  }, [recargar]);
+useFocusEffect(
+    useCallback(() => {
+      recargar();
+    }, [recargar]),
+  );
 
   // ───────────── Filtrado y orden ─────────────
   const movimientosFiltrados = useMemo(() => {
@@ -50,6 +53,6 @@ export function useHistorialViewModel() {
     contador: movimientosFiltrados.length,
     total: movimientos.length,
     cargando,
-    recargar, // la tarea 48 lo llamará al volver a la pestaña
+    recargar, 
   };
 }
